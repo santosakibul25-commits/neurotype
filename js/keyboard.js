@@ -343,13 +343,15 @@ class VirtualKeyboard {
     };
 
     const defs = makeEl("defs");
-    const handGrad = makeEl("linearGradient", { id: "hand3dGrad", x1: "0%", y1: "0%", x2: "0%", y2: "100%" });
-    handGrad.appendChild(makeEl("stop", { offset: "0%", "stop-color": "#e2e8f0", "stop-opacity": "0.18" }));
-    handGrad.appendChild(makeEl("stop", { offset: "100%", "stop-color": "#94a3b8", "stop-opacity": "0.06" }));
+    const handGrad = makeEl("linearGradient", { id: "hand3dGrad", x1: "15%", y1: "0%", x2: "85%", y2: "100%" });
+    handGrad.appendChild(makeEl("stop", { offset: "0%", "stop-color": "#ffffff", "stop-opacity": "0.34" }));
+    handGrad.appendChild(makeEl("stop", { offset: "55%", "stop-color": "#cbd5e1", "stop-opacity": "0.14" }));
+    handGrad.appendChild(makeEl("stop", { offset: "100%", "stop-color": "#94a3b8", "stop-opacity": "0.05" }));
 
-    const activeGrad = makeEl("radialGradient", { id: "handActive3dGrad", cx: "50%", cy: "35%", r: "65%" });
-    activeGrad.appendChild(makeEl("stop", { offset: "0%", "stop-color": "#60a5fa", "stop-opacity": "0.65" }));
-    activeGrad.appendChild(makeEl("stop", { offset: "100%", "stop-color": "#2563eb", "stop-opacity": "0.25" }));
+    const activeGrad = makeEl("linearGradient", { id: "handActive3dGrad", x1: "0%", y1: "0%", x2: "0%", y2: "100%" });
+    activeGrad.appendChild(makeEl("stop", { offset: "0%", "stop-color": "#38bdf8", "stop-opacity": "0.42" }));
+    activeGrad.appendChild(makeEl("stop", { offset: "55%", "stop-color": "#3b82f6", "stop-opacity": "0.22" }));
+    activeGrad.appendChild(makeEl("stop", { offset: "100%", "stop-color": "#3b82f6", "stop-opacity": "0.02" }));
 
     defs.appendChild(handGrad);
     defs.appendChild(activeGrad);
@@ -381,35 +383,41 @@ class VirtualKeyboard {
       "C 156 72, 162 34, 169 22",
       "C 175 12, 195 14, 199 29",
       "C 202 48, 199 90, 196 128",
-      // Web to Thumb & Thumb resting up on Space bar
-      "C 201 118, 210 112, 224 108",
-      "C 237 104, 248 112, 246 126",
-      "C 244 142, 226 164, 208 182",
-      "C 194 196, 187 240, 188 310"
+      // Natural angled Thumb resting over Space bar
+      "C 204 126, 218 118, 234 114",
+      "C 247 111, 256 120, 250 134",
+      "C 243 148, 224 166, 206 184",
+      "C 192 198, 187 242, 188 310"
     ].join(" ");
 
-    // Delicate anatomical details: finger overlap creases, fingernails, and palm tendon lines
+    // Delicate anatomical details: finger overlap creases, fingernails, and knuckle arcs
     const LEFT_HAND_DETAILS = [
       // Inter-finger crease extensions into back of hand
       "M 51 112 C 52 132, 54 150, 57 166",
       "M 102 106 C 103 128, 104 148, 105 168",
       "M 151 108 C 151 130, 150 152, 148 172",
       // Thumb base crease
-      "M 196 128 C 194 146, 196 164, 204 178",
+      "M 196 128 C 195 148, 197 166, 204 180",
       // Subtle fingernail arcs
       "M 23 42 C 26 35, 39 36, 42 44",
       "M 69 24 C 73 16, 89 17, 92 26",
       "M 120 18 C 125 10, 141 11, 145 20",
       "M 171 26 C 176 18, 191 19, 195 29",
-      "M 230 110 C 238 110, 243 116, 241 124"
+      "M 236 118 C 244 119, 248 125, 245 132",
+      // Subtle knuckle joint creases
+      "M 24 78 Q 34 75 43 78",
+      "M 70 64 Q 82 61 93 64",
+      "M 121 58 Q 133 55 144 58",
+      "M 172 66 Q 183 63 193 66"
     ].join(" ");
 
+    // Smooth curved active finger zones (no flat rectangular bottom edge)
     const FINGER_ACTIVE_ZONES = {
-      lp: "M 14 128 C 12 92, 14 54, 21 38 C 26 27, 42 28, 46 42 C 49 58, 50 86, 51 124 Z",
-      lr: "M 52 114 C 54 74, 59 34, 67 20 C 73 10, 92 11, 97 25 C 101 42, 102 78, 102 114 Z",
-      lm: "M 103 114 C 106 66, 111 26, 118 14 C 124 4, 144 5, 149 19 C 153 38, 152 78, 151 114 Z",
-      li: "M 152 120 C 156 72, 162 34, 169 22 C 175 12, 195 14, 199 29 C 202 48, 199 90, 196 128 Z",
-      thumb: "M 198 124 C 208 114, 216 110, 224 108 C 237 104, 248 112, 246 126 C 244 142, 226 164, 208 182 C 196 164, 193 142, 198 124 Z"
+      lp: "M 14 120 C 12 88, 14 54, 21 38 C 26 27, 42 28, 46 42 C 49 58, 50 86, 51 118 Q 33 130 14 120 Z",
+      lr: "M 52 110 C 54 74, 59 34, 67 20 C 73 10, 92 11, 97 25 C 101 42, 102 78, 102 110 Q 77 122 52 110 Z",
+      lm: "M 103 110 C 106 66, 111 26, 118 14 C 124 4, 144 5, 149 19 C 153 38, 152 78, 151 110 Q 127 122 103 110 Z",
+      li: "M 152 116 C 156 72, 162 34, 169 22 C 175 12, 195 14, 199 29 C 202 48, 199 88, 196 122 Q 174 132 152 116 Z",
+      thumb: "M 199 128 C 210 122, 222 117, 234 114 C 247 111, 256 120, 250 134 C 243 148, 224 166, 206 184 Q 194 156 199 128 Z"
     };
 
     const createHandGroup = (side, fingerIds) => {
