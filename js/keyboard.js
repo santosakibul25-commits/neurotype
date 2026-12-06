@@ -200,8 +200,9 @@ class VirtualKeyboard {
   }
 
   highlightTargetKey(char) {
-    this.keyElementsMap.forEach(({ el }) => {
-      el.classList.remove("target-key", "target-shift", "pressed", "error-flash");
+    this.keyElementsMap.forEach(item => {
+      const el = item && (item.element || item.el);
+      if (el) el.classList.remove("target-key", "target-shift", "pressed", "error-flash");
     });
     this.activeKeyTargets = [];
 
