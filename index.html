@@ -1,0 +1,772 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="abyssal-mint">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neurotype | Minimalistic English &amp; Bangla Typing Test</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b1224'/%3E%3Cellipse cx='32' cy='32' rx='26' ry='14' transform='rotate(-24 32 32)' fill='none' stroke='url(%23g)' stroke-width='3.5'/%3E%3Crect x='14' y='15' width='36' height='34' rx='9' fill='%230f172a' stroke='url(%23g)' stroke-width='3'/%3E%3Cpath d='M22 40V24l9 12V24' fill='none' stroke='%23ffffff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M35 24h9M39.5 24v16' fill='none' stroke='%2334d399' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='16' r='3.5' fill='%2338bdf8'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=13.1">
+</head>
+<body>
+  <!-- Animated Galaxy Hero Landing Page (for Neurotype) -->
+  <section id="landing-hero" class="landing-hero hidden" aria-label="Welcome to Neurotype">
+    <!-- Real Galaxy Background Image + Cosmic Vignette + Trailing Light Canvas -->
+    <div class="hero-galaxy-bg" aria-hidden="true"></div>
+    <div class="hero-galaxy-vignette" aria-hidden="true"></div>
+    <canvas id="hero-galaxy-canvas" class="hero-galaxy-canvas" aria-hidden="true"></canvas>
+
+    <!-- Top Transparent Navbar -->
+    <header class="hero-nav">
+      <a href="#top" class="hero-brand" id="hero-brand-link" aria-label="Neurotype Home">
+        <svg class="nt-logo-emblem" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="ntGradHero" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#10b981"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="22" cy="22" rx="19" ry="10.5" transform="rotate(-24 22 22)" stroke="url(#ntGradHero)" stroke-width="2.2" opacity="0.85"/>
+          <rect x="9" y="10" width="26" height="24" rx="7" fill="rgba(15, 23, 42, 0.72)" stroke="url(#ntGradHero)" stroke-width="2"/>
+          <path d="M15 27V17l6 8V17" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M24 17h6M27 17v10" stroke="#34d399" stroke-width="2.3" stroke-linecap="round"/>
+          <circle cx="35" cy="11" r="2.2" fill="#38bdf8"/>
+        </svg>
+        <span class="nt-wordmark">Neuro<span class="nt-wordmark-accent">type</span></span>
+      </a>
+      <nav class="hero-links" aria-label="Landing Navigation">
+        <button type="button" class="hero-nav-link" id="hero-nav-start">Get Started</button>
+        <button type="button" class="hero-nav-link" id="hero-nav-lessons">Lessons</button>
+        <button type="button" class="hero-nav-link" id="hero-nav-games">Games</button>
+        <button type="button" class="hero-nav-link" id="hero-nav-stats">Stats</button>
+        <button type="button" class="hero-nav-link" id="hero-nav-themes">Themes</button>
+        <button type="button" class="hero-nav-link" id="hero-nav-lang">
+          <span id="hero-lang-label">Language: English</span> ▾
+        </button>
+        <button type="button" class="hero-login-btn" id="hero-login-btn">Register / Login</button>
+        <button type="button" class="hero-logout-btn hidden" id="hero-logout-btn" title="Logout">Logout</button>
+      </nav>
+    </header>
+
+    <!-- Modern Split Hero + Interactive Typing Showcase -->
+    <div class="hero-stage hero-stage-modern">
+      <div class="hero-main-grid">
+        <div class="hero-copy">
+          <span class="hero-eyebrow" id="hero-eyebrow">ENGLISH &amp; বাংলা TOUCH TYPING</span>
+          <h1 class="hero-title" id="hero-title">
+            Learn Touch Typing <span class="hero-title-accent" style="white-space:nowrap">for free!<span class="hero-cursor" aria-hidden="true">|</span></span>
+          </h1>
+          <p class="hero-subtitle" id="hero-subtitle">
+            Interactive lessons, live hand guides &amp; arcade games.
+          </p>
+          <div class="hero-cta-row">
+            <button type="button" id="hero-get-started-btn" class="hero-cta-btn">Get Started →</button>
+            <button type="button" id="hero-bangla-btn" class="hero-secondary-btn">বাংলা শুরু করুন</button>
+          </div>
+        </div>
+
+        <!-- Interactive Glassmorphic Typing Preview Card -->
+        <div class="hero-preview-card" aria-label="Interactive Typing Preview">
+          <div class="hpc-header">
+            <div class="hpc-dots"><span></span><span></span><span></span></div>
+            <span class="hpc-badge">LIVE PREVIEW</span>
+            <span class="hpc-wpm">68 WPM • 99%</span>
+          </div>
+          <div class="hpc-prompt">
+            <span class="hpc-done">type without </span><span class="hpc-caret" aria-hidden="true"></span><span class="hpc-active">l</span><span class="hpc-todo">ooking down</span>
+          </div>
+          <div class="hpc-mini-kb" aria-hidden="true">
+            <div class="hpc-row">
+              <span>Q</span><span>W</span><span>E</span><span>R</span><span>T</span><span>Y</span><span>U</span><span>I</span><span>O</span><span>P</span>
+            </div>
+            <div class="hpc-row">
+              <span>A</span><span>S</span><span>D</span><span class="is-hit">F</span><span>G</span><span>H</span><span class="is-hit">J</span><span>K</span><span class="is-target">L</span><span>;</span>
+            </div>
+            <div class="hpc-row">
+              <span>Z</span><span>X</span><span>C</span><span>V</span><span>B</span><span>N</span><span>M</span><span>,</span><span>.</span><span>/</span>
+            </div>
+            <div class="hpc-space">SPACE</div>
+          </div>
+          <div class="hpc-footer">
+            <span>🖐️ Live hand &amp; finger guide</span>
+            <button type="button" class="hpc-try-btn" onclick="document.getElementById('hero-get-started-btn').click()">Try Lesson 1 →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Feature Cards -->
+      <div class="hero-features" aria-label="Neurotype Features">
+        <button type="button" class="hero-feature-card" id="hero-feat-lessons">
+          <span class="hf-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg>
+          </span>
+          <span class="hf-text">
+            <span class="hf-title" id="hf-title-lessons">Guided Lessons</span>
+            <span class="hf-desc" id="hf-desc-lessons">54 steps • 5 rows</span>
+          </span>
+        </button>
+        <button type="button" class="hero-feature-card" id="hero-feat-bangla">
+          <span class="hf-icon hf-icon-bn" aria-hidden="true">অ</span>
+          <span class="hf-text">
+            <span class="hf-title" id="hf-title-bangla">Avro &amp; Bijoy 52</span>
+            <span class="hf-desc" id="hf-desc-bangla">Bangla &amp; English</span>
+          </span>
+        </button>
+        <button type="button" class="hero-feature-card" id="hero-feat-games">
+          <span class="hf-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="4"/></svg>
+          </span>
+          <span class="hf-text">
+            <span class="hf-title" id="hf-title-games">Arcade Games</span>
+            <span class="hf-desc" id="hf-desc-games">4 action typing games</span>
+          </span>
+        </button>
+        <button type="button" class="hero-feature-card" id="hero-feat-stats">
+          <span class="hf-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          </span>
+          <span class="hf-text">
+            <span class="hf-title" id="hf-title-stats">Live WPM &amp; Stats</span>
+            <span class="hf-desc" id="hf-desc-stats">Speed &amp; accuracy</span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom-left scroll/enter cue -->
+    <button type="button" id="hero-down-btn" class="hero-down-btn" title="Enter Neurotype" aria-label="Enter Neurotype">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 12 15 18 9"/>
+      </svg>
+    </button>
+  </section>
+
+  <div id="app" class="app-shell">
+    <!-- Minimal Monkeytype-Style Top Header -->
+    <header id="app-header" class="app-header">
+      <div class="header-left">
+        <a href="#top" id="logo-btn" class="logo-brand" title="Restart / Home">
+          <svg class="nt-logo-emblem nt-logo-emblem-sm" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+            <ellipse cx="22" cy="22" rx="19" ry="10.5" transform="rotate(-24 22 22)" stroke="currentColor" stroke-width="2.2" opacity="0.78"/>
+            <rect x="9" y="10" width="26" height="24" rx="7" stroke="currentColor" stroke-width="2"/>
+            <path d="M15 27V17l6 8V17" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M24 17h6M27 17v10" stroke="#10b981" stroke-width="2.3" stroke-linecap="round"/>
+            <circle cx="35" cy="11" r="2.2" fill="currentColor"/>
+          </svg>
+          <div class="logo-wordmark">
+            <span class="logo-title">Neuro<span class="logo-accent">type</span></span>
+          </div>
+        </a>
+
+        <nav class="header-nav" aria-label="Primary">
+          <button id="nav-test" class="icon-nav-btn active" title="Typing Test" aria-label="Typing Test">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg>
+          </button>
+          <button id="nav-history" class="icon-nav-btn" title="Stats &amp; History" aria-label="Stats and History">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          </button>
+          <button id="nav-previous" class="icon-nav-btn" title="Previous Work &amp; Progress" aria-label="Previous Work and Progress">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+          </button>
+          <button id="nav-themes" class="icon-nav-btn" title="Themes" aria-label="Themes">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+          </button>
+          <button id="nav-settings" class="icon-nav-btn" title="Settings (Esc)" aria-label="Settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+        </nav>
+      </div>
+
+      <div class="header-right">
+        <!-- Bangla Method Toggle (visible when Bangla is active) -->
+        <div id="bangla-method-switch" class="pill-switch hidden" role="tablist" aria-label="Bangla Layout">
+          <button class="pill-btn active" data-method="avro" role="tab" aria-selected="true" title="Type phonetically using English letters">avro</button>
+          <button class="pill-btn" data-method="bijoy" role="tab" aria-selected="false" title="Standard Bijoy 52 layout">bijoy 52</button>
+        </div>
+
+        <!-- Primary Language Mode Toggle -->
+        <div class="pill-switch lang-switch" role="tablist" aria-label="Language Mode">
+          <button class="pill-btn active" data-lang="english" role="tab" aria-selected="true">english</button>
+          <button class="pill-btn" data-lang="bangla" role="tab" aria-selected="false">বাংলা</button>
+        </div>
+
+        <button id="user-profile-pill" class="user-profile-pill hidden" title="Learner Profile (Click to Switch)">
+          <span class="up-dot" aria-hidden="true"></span>
+          <span id="user-profile-name">Guest</span>
+        </button>
+
+        <button id="btn-sound-quick" class="icon-nav-btn sound-btn" title="Toggle Key Sound" aria-label="Toggle Key Sound">
+          <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <svg class="icon-sound-off hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Centered Content -->
+    <main class="main-stage">
+      <!-- Skill Level Switcher + Monkeytype Config Bar -->
+      <div id="top-controls" class="top-controls">
+        <!-- 3 Skill Level Sections -->
+        <div id="level-tabs" class="level-tabs" role="tablist" aria-label="Skill Level">
+          <button class="level-btn active" data-level="beginner" role="tab" aria-selected="true">beginner</button>
+          <button class="level-btn" data-level="medium" role="tab" aria-selected="false">medium</button>
+          <button class="level-btn" data-level="advanced" role="tab" aria-selected="false">high config</button>
+        </div>
+
+        <!-- Monkeytype Iconic Config Bar -->
+        <div id="test-config-bar" class="config-bar" role="toolbar" aria-label="Test Configuration">
+          <!-- Populated dynamically based on Beginner / Medium / High Config -->
+        </div>
+      </div>
+
+      <!-- Active Typing Test View -->
+      <section id="typing-view" class="typing-view">
+        <!-- EdClub / Typing Jungle Style Beginner Course Map -->
+        <section id="beginner-course-map" class="course-map hidden" aria-label="Beginner Course Map">
+          <div class="cm-topbar">
+            <div class="cm-title-group">
+              <span class="cm-course-name" id="cm-course-name">Home Row Mastery</span>
+              <span class="cm-stat-pill" id="cm-score-pill">🏆 0 Score</span>
+              <span class="cm-stat-pill" id="cm-progress-pill">↗ 0% Progress</span>
+            </div>
+            <button type="button" id="cm-continue-btn" class="cm-continue-btn">Continue Current Step →</button>
+          </div>
+          <div id="cm-sections" class="cm-sections"></div>
+        </section>
+
+        <!-- Subtle Lesson / Mode Hint -->
+        <div id="mode-info-strip" class="mode-info-strip">
+          <button type="button" id="btn-back-to-map" class="back-to-map-btn hidden" title="Back to Beginner Course Map">← Course Map</button>
+          <span id="mode-info-title" class="mode-info-title"></span>
+          <span id="mode-info-hint" class="mode-info-hint"></span>
+        </div>
+
+        <!-- Live Stats & Warnings Row -->
+        <div id="live-hud" class="live-hud">
+          <div class="live-metrics">
+            <span id="live-counter" class="live-counter" title="Remaining / Progress">0s</span>
+            <span id="live-wpm" class="live-stat hidden">0 <small>wpm</small></span>
+            <span id="live-acc" class="live-stat hidden">100% <small>acc</small></span>
+          </div>
+
+          <div class="live-badges">
+            <span id="live-buffer-pill" class="buffer-pill hidden"></span>
+            <span id="caps-warning" class="caps-warning hidden">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              Caps Lock
+            </span>
+          </div>
+        </div>
+
+        <!-- Unified 3D Mini-Game Stage (visible during Beginner Game steps) -->
+        <div id="game-arena" class="game-arena hidden">
+          <div class="game-hud-bar">
+            <div class="game-hud-left">
+              <span id="game-mode-badge" class="game-mode-badge">KINETIC DUEL</span>
+              <span id="game-shield-pips" class="game-shield-pips" aria-label="Shields"></span>
+              <span id="game-race-gap" class="game-race-gap hidden">+0% gap</span>
+            </div>
+            <div class="game-hud-meter-wrap">
+              <div class="game-hud-meter-track">
+                <div id="game-hud-meter-fill" class="game-hud-meter-fill"></div>
+              </div>
+              <span id="game-hud-meter-label" class="game-hud-meter-label">0 / 7</span>
+            </div>
+            <div class="game-hud-right">
+              <span id="game-combo-pill" class="game-combo-pill hidden">x0</span>
+              <span id="game-wpm-pill" class="game-wpm-pill">0 wpm</span>
+            </div>
+          </div>
+          <canvas id="game-canvas" class="game-canvas" width="920" height="204"></canvas>
+        </div>
+
+        <!-- Medium Level Ghost Pursuit Strip (visible during Medium Level) -->
+        <div id="medium-ghost-arena" class="medium-ghost-arena hidden">
+          <div class="ghost-hud-row">
+            <div class="ghost-hud-left">
+              <span id="ghost-mode-badge" class="ghost-mode-badge">GHOST CHASE</span>
+              <span id="ghost-gap-status" class="ghost-gap-status">Finish before the ghost catches you!</span>
+            </div>
+            <div class="ghost-hud-right">
+              <span id="ghost-progress-label" class="ghost-progress-label">0 / 18</span>
+            </div>
+          </div>
+          <canvas id="ghost-canvas" class="ghost-canvas" width="900" height="62"></canvas>
+        </div>
+
+        <!-- High Config / Medium Time Progress Bar -->
+        <div id="timer-progress-track" class="timer-progress-track hidden">
+          <div id="timer-progress-fill" class="timer-progress-fill"></div>
+        </div>
+
+        <!-- Monkeytype 3-Line Word Stream -->
+        <div id="words-wrapper" class="words-wrapper">
+          <input
+            id="typing-input"
+            class="hidden-typing-input"
+            type="text"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            aria-label="Typing Input"
+          >
+          <span id="game-target-chip" class="game-target-chip">target lock</span>
+          <div id="words-viewport" class="words-viewport">
+            <div id="caret" class="caret caret-line" aria-hidden="true"></div>
+            <div id="words" class="words" aria-live="off"></div>
+          </div>
+
+          <!-- Inline Bangla Active Word Live Preview (prevents broken ligatures while showing exact typing) -->
+          <div id="bangla-live-preview" class="bangla-live-preview hidden">
+            <span class="blp-label">Typing:</span>
+            <span id="blp-typed" class="blp-typed"></span>
+            <span class="blp-arrow">→</span>
+            <span id="blp-target" class="blp-target"></span>
+          </div>
+
+          <div id="game-keystroke-bar" class="game-keystroke-bar">
+            <div id="game-keystroke-fill" class="game-keystroke-fill"></div>
+          </div>
+
+          <!-- Out-of-Focus Blur Prompt -->
+          <div id="focus-overlay" class="focus-overlay hidden">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 3 7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/></svg>
+            <span>Click here or press any key to focus</span>
+          </div>
+        </div>
+
+        <!-- Quick Action & Finger Cue Bar -->
+        <div id="test-actions" class="test-actions">
+          <button id="btn-restart" class="action-icon-btn" title="Restart Test (Tab + Enter)" aria-label="Restart Test">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+          <button id="btn-zen-finish" class="zen-finish-btn hidden" title="Finish Zen Session (Shift + Enter)">
+            Finish Zen (Shift+Enter)
+          </button>
+        </div>
+
+        <!-- Subtle Live Finger Guide & Interactive Keymap (Default ON in Beginner, toggleable in all modes) -->
+        <section id="keyboard-section" class="keyboard-section">
+          <div id="live-finger-cue" class="live-finger-cue">
+            <span id="cue-dot" class="cue-dot"></span>
+            <span id="cue-finger" class="cue-finger">Left Index Finger</span>
+            <span class="cue-sep">•</span>
+            <span id="cue-key" class="cue-key">F</span>
+          </div>
+          <div class="keyboard-stage">
+            <div id="keyboard-container" class="keyboard-container"></div>
+            <svg id="hand-overlay" class="hand-overlay" aria-hidden="true"></svg>
+          </div>
+        </section>
+      </section>
+
+      <!-- Monkeytype-Style Result View (Swapped in on completion) -->
+      <section id="result-view" class="result-view hidden" aria-live="polite">
+        <div class="result-top-grid">
+          <div class="result-primary-stats">
+            <div class="res-stat-group">
+              <div class="res-label">
+                <span>wpm</span>
+                <span id="res-pb-badge" class="pb-badge hidden" title="New Personal Best">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>
+                  <span>pb</span>
+                </span>
+              </div>
+              <div id="res-wpm" class="res-hero-val">0</div>
+            </div>
+            <div class="res-stat-group">
+              <div class="res-label">acc</div>
+              <div id="res-acc" class="res-hero-val">100%</div>
+            </div>
+          </div>
+
+          <div class="result-chart-wrap">
+            <div id="result-chart" class="result-chart"></div>
+          </div>
+        </div>
+
+        <div class="result-meta-grid">
+          <div class="meta-item">
+            <div class="meta-lbl">test type</div>
+            <div id="res-type" class="meta-val">time 30</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-lbl">raw</div>
+            <div id="res-raw" class="meta-val">0</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-lbl">characters</div>
+            <div id="res-chars" class="meta-val" title="correct / incorrect / extra / missed">0/0/0/0</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-lbl">consistency</div>
+            <div id="res-consistency" class="meta-val">100%</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-lbl">time</div>
+            <div id="res-time" class="meta-val">30s</div>
+          </div>
+        </div>
+
+        <p id="res-feedback" class="res-feedback hidden"></p>
+
+        <div class="result-actions">
+          <button id="res-btn-next" class="res-action-btn" title="Next Test">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            <span>next</span>
+          </button>
+          <button id="res-btn-repeat" class="res-action-btn" title="Repeat Test">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            <span>repeat</span>
+          </button>
+          <button id="res-btn-new" class="res-action-btn" title="New Random Words">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+            <span>shuffle</span>
+          </button>
+          <button id="res-btn-missed" class="res-action-btn hidden" title="Practice Missed Words">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span>practice missed</span>
+          </button>
+          <button id="res-btn-copy" class="res-action-btn" title="Copy Result">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>copy</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Minimal Monkeytype-Style Footer -->
+    <footer id="app-footer" class="app-footer">
+      <div class="footer-shortcuts">
+        <span><kbd>tab</kbd> + <kbd>enter</kbd> - restart test</span>
+        <span><kbd>enter</kbd> - next / retry result</span>
+        <span><kbd>esc</kbd> - settings &amp; config</span>
+      </div>
+      <div class="footer-right">
+        <button id="footer-theme-btn" class="footer-pill" title="Change Theme">
+          <span class="theme-dot"></span>
+          <span id="footer-theme-name">Abyssal Mint</span>
+        </button>
+        <span class="footer-version">english &amp; বাংলা</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Theme Picker Modal -->
+  <div id="modal-themes" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="themes-modal-title">
+    <div class="modal-panel modal-wide">
+      <div class="modal-head">
+        <h2 id="themes-modal-title">Color Themes</h2>
+        <button class="modal-close-btn" data-close-modal="modal-themes" aria-label="Close">✕</button>
+      </div>
+      <p class="modal-sub">Pick a color palette that feels comfortable for long sessions.</p>
+      <div id="themes-grid" class="themes-grid"></div>
+    </div>
+  </div>
+
+  <!-- High-Config Settings Modal -->
+  <div id="modal-settings" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div class="modal-panel modal-wide">
+      <div class="modal-head">
+        <h2 id="settings-modal-title">Settings &amp; High Configuration</h2>
+        <button class="modal-close-btn" data-close-modal="modal-settings" aria-label="Close">✕</button>
+      </div>
+
+      <div class="settings-sections">
+        <div class="settings-group">
+          <h3>Behavior</h3>
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Test Difficulty</div>
+              <div class="setting-desc">Normal allows mistakes; Expert fails on space after wrong word; Master fails on any typo.</div>
+            </div>
+            <div class="segmented" data-setting="difficulty">
+              <button data-val="normal">normal</button>
+              <button data-val="expert">expert</button>
+              <button data-val="master">master</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Quick Restart</div>
+              <div class="setting-desc">Press Tab alone (instead of Tab + Enter) to restart instantly.</div>
+            </div>
+            <div class="segmented" data-setting="quickRestart">
+              <button data-val="off">tab+enter</button>
+              <button data-val="tab">tab</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Blind Mode</div>
+              <div class="setting-desc">Hide errors while typing and reveal full accuracy only on completion.</div>
+            </div>
+            <div class="segmented" data-setting="blindMode">
+              <button data-val="false">off</button>
+              <button data-val="true">on</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Stop on Error</div>
+              <div class="setting-desc">Block advancing until the current mistake is corrected.</div>
+            </div>
+            <div class="segmented" data-setting="stopOnError">
+              <button data-val="off">off</button>
+              <button data-val="letter">letter</button>
+              <button data-val="word">word</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Step Progression Lock</div>
+              <div class="setting-desc">Sequential lock is active: complete each lesson cleanly to unlock the next step.</div>
+            </div>
+            <div class="segmented" data-setting="beginnerLock">
+              <button data-val="strict" class="active" disabled>strict lock</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <h3>Caret &amp; Visuals</h3>
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Smooth Caret</div>
+              <div class="setting-desc">Fluidly glide the caret between characters.</div>
+            </div>
+            <div class="segmented" data-setting="smoothCaret">
+              <button data-val="off">off</button>
+              <button data-val="slow">slow</button>
+              <button data-val="medium">medium</button>
+              <button data-val="fast">fast</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Caret Style</div>
+              <div class="setting-desc">Choose your preferred cursor shape.</div>
+            </div>
+            <div class="segmented" data-setting="caretStyle">
+              <button data-val="line">| line</button>
+              <button data-val="block">█ block</button>
+              <button data-val="outline">▯ outline</button>
+              <button data-val="underline">_ under</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Font Family (English)</div>
+              <div class="setting-desc">Bangla automatically uses crisp Hind Siliguri / Noto Sans Bengali.</div>
+            </div>
+            <div class="segmented" data-setting="fontFamily">
+              <button data-val="JetBrains Mono">JetBrains</button>
+              <button data-val="Roboto Mono">Roboto</button>
+              <button data-val="Outfit">Outfit</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Text Size</div>
+              <div class="setting-desc">Adjust typing prompt character scale.</div>
+            </div>
+            <div class="segmented" data-setting="fontSize">
+              <button data-val="1.5">1.5x</button>
+              <button data-val="1.85">1.85x</button>
+              <button data-val="2.2">2.2x</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Focus Mode</div>
+              <div class="setting-desc">Fade header, config bar, and footer while typing.</div>
+            </div>
+            <div class="segmented" data-setting="focusMode">
+              <button data-val="false">off</button>
+              <button data-val="true">on</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Live WPM &amp; Accuracy</div>
+              <div class="setting-desc">Show real-time speed and accuracy above the words.</div>
+            </div>
+            <div class="segmented" data-setting="liveStats">
+              <button data-val="false">off</button>
+              <button data-val="true">on</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <h3>Sound &amp; Guidance</h3>
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Key Sound Profile</div>
+              <div class="setting-desc">Low-latency synthesized mechanical key audio.</div>
+            </div>
+            <div class="segmented" data-setting="soundPack">
+              <button data-val="off">off</button>
+              <button data-val="tactile">tactile</button>
+              <button data-val="mechanical">mech</button>
+              <button data-val="typewriter">typewriter</button>
+              <button data-val="pop">pop</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Error Sound</div>
+              <div class="setting-desc">Play a subtle gentle tone on typo.</div>
+            </div>
+            <div class="segmented" data-setting="errorSound">
+              <button data-val="false">off</button>
+              <button data-val="true">on</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Voice Feedback</div>
+              <div class="setting-desc">Announce completion praise aloud.</div>
+            </div>
+            <div class="segmented" data-setting="voiceEnabled">
+              <button data-val="false">off</button>
+              <button data-val="true">on</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Show Visual Keymap</div>
+              <div class="setting-desc">Display interactive finger-colored keyboard below words.</div>
+            </div>
+            <div class="segmented" data-setting="showKeymap">
+              <button data-val="auto">auto</button>
+              <button data-val="true">always on</button>
+              <button data-val="false">always off</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Text Modal -->
+  <div id="modal-custom" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="custom-modal-title">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="custom-modal-title">Custom Text</h2>
+        <button class="modal-close-btn" data-close-modal="modal-custom" aria-label="Close">✕</button>
+      </div>
+      <p class="modal-sub">Paste any English or Bangla text to practice in Monkeytype style.</p>
+      <textarea id="custom-text-input" class="custom-textarea" rows="6" placeholder="Paste or type your custom paragraph here..."></textarea>
+      <div class="custom-modal-options">
+        <label class="checkbox-label">
+          <input type="checkbox" id="custom-shuffle-words"> Shuffle words
+        </label>
+        <div class="custom-presets">
+          <button id="custom-preset-en" class="mini-btn" type="button">Sample English</button>
+          <button id="custom-preset-bn" class="mini-btn" type="button">নমুনা বাংলা</button>
+        </div>
+      </div>
+      <div class="modal-footer-actions">
+        <button class="btn-ghost" data-close-modal="modal-custom">Cancel</button>
+        <button id="btn-apply-custom" class="btn-accent">Start Custom Test</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Number (Time / Word Count) Modal -->
+  <div id="modal-custom-number" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="custom-num-title">
+    <div class="modal-panel modal-narrow">
+      <div class="modal-head">
+        <h2 id="custom-num-title">Custom Value</h2>
+        <button class="modal-close-btn" data-close-modal="modal-custom-number" aria-label="Close">✕</button>
+      </div>
+      <p id="custom-num-desc" class="modal-sub">Enter custom duration in seconds:</p>
+      <input id="custom-num-input" class="custom-num-input" type="number" min="5" max="600" value="45">
+      <div class="modal-footer-actions">
+        <button class="btn-ghost" data-close-modal="modal-custom-number">Cancel</button>
+        <button id="btn-apply-custom-num" class="btn-accent">Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats & History Modal -->
+  <div id="modal-history" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="history-modal-title">
+    <div class="modal-panel modal-wide">
+      <div class="modal-head">
+        <h2 id="history-modal-title">Stats &amp; Recent Tests</h2>
+        <button class="modal-close-btn" data-close-modal="modal-history" aria-label="Close">✕</button>
+      </div>
+      <div id="history-user-banner" class="history-user-banner hidden"></div>
+      <div id="history-summary" class="history-summary-grid"></div>
+      <div id="history-progress" class="history-progress-grid"></div>
+      <div id="history-list" class="history-list"></div>
+      <div class="modal-footer-actions">
+        <button id="btn-clear-history" class="btn-danger-ghost">Clear History</button>
+        <button class="btn-accent" data-close-modal="modal-history">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Learner Registration / Profile Gate Modal -->
+  <div id="modal-register" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="reg-modal-title">
+    <div class="modal-panel modal-register">
+      <div class="modal-head">
+        <div class="reg-brand-row">
+          <span class="reg-badge-dot" aria-hidden="true"></span>
+          <h2 id="reg-modal-title">Learner Registration</h2>
+        </div>
+        <button id="reg-close-btn" class="modal-close-btn hidden" data-close-modal="modal-register" aria-label="Close">✕</button>
+      </div>
+      <p id="reg-modal-sub" class="modal-sub">টাইপিং শুরু করার আগে আপনার নাম এবং মোবাইল নম্বর দিয়ে রেজিস্ট্রেশন করুন।</p>
+      <form id="register-form" class="reg-form" novalidate>
+        <label class="reg-field">
+          <span class="reg-label">Full Name / আপনার নাম</span>
+          <input id="reg-name-input" class="reg-input" type="text" maxlength="60" placeholder="e.g. Sakib Ahmed" autocomplete="name" required>
+        </label>
+        <label class="reg-field">
+          <span class="reg-label">Mobile Number / মোবাইল নম্বর</span>
+          <input id="reg-phone-input" class="reg-input" type="tel" maxlength="20" placeholder="e.g. 017XXXXXXXX" autocomplete="tel" inputmode="tel" required>
+        </label>
+        <p id="reg-error" class="reg-error hidden" role="alert"></p>
+        <div class="modal-footer-actions reg-actions">
+          <button id="reg-logout-btn" class="btn-danger-ghost hidden" type="button">Logout</button>
+          <button id="reg-switch-reset-btn" class="btn-ghost hidden" type="button">Switch Learner</button>
+          <button id="reg-submit-btn" class="btn-accent" type="submit">Start Typing →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <!-- Scripts -->
+  <script src="js/themes.js?v=8.7"></script>
+  <script src="js/lessons.js?v=11.8"></script>
+  <script src="js/avro.js?v=10.3"></script>
+  <script src="js/audio.js?v=8.7"></script>
+  <script src="js/keyboard.js?v=11.5"></script>
+  <script src="js/chart.js?v=8.7"></script>
+  <script src="js/games.js?v=13.2"></script>
+  <script src="js/app.js?v=13.2"></script>
+</body>
+</html>
+
+
+
