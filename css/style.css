@@ -2074,8 +2074,8 @@ kbd {
   align-items: center;
   justify-content: space-between;
   padding: 6px 14px;
-  background: rgba(0, 0, 0, 0.22);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  background: color-mix(in srgb, var(--bg-color) 60%, var(--sub-alt-color));
+  border-bottom: 1px solid color-mix(in srgb, var(--sub-color) 18%, transparent);
   font-family: 'JetBrains Mono', 'Hind Siliguri', sans-serif;
   font-size: 0.72rem;
 }
@@ -2094,8 +2094,9 @@ kbd {
 }
 
 .ghost-gap-status {
-  color: var(--sub-color);
-  font-weight: 500;
+  color: var(--text-color);
+  opacity: 0.78;
+  font-weight: 600;
   transition: color 0.18s ease;
 }
 
@@ -2174,6 +2175,10 @@ kbd {
    ========================================================================== */
 body.hero-active {
   overflow: hidden;
+}
+
+body.hero-active .app-shell {
+  display: none;
 }
 
 .landing-hero {

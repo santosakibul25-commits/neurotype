@@ -2601,8 +2601,8 @@
       this.limitSec = 60;
       this.language = "english";
 
-      this.runnerPos = 0.22;
-      this.targetRunnerPos = 0.22;
+      this.runnerPos = 0.04;
+      this.targetRunnerPos = 0.04;
       this.ghostPos = 0.04;
       this.runCycle = 0;
       this.wisps = [];
@@ -2620,8 +2620,8 @@
       this.limitSec = Math.max(15, config.timeLimitSec || 60);
       this.language = config.language || "english";
       this.wordsDone = 0;
-      this.runnerPos = 0.22;
-      this.targetRunnerPos = 0.22;
+      this.runnerPos = 0.04;
+      this.targetRunnerPos = 0.04;
       this.ghostPos = 0.04;
       this.active = false;
       this.running = true;
@@ -2662,14 +2662,14 @@
       this.idleTime = 0;
       this.runCycle += 0.9;
       const frac = totalTargetLen > 0 ? Math.min(0.95, typed.length / totalTargetLen) : 0;
-      this.targetRunnerPos = Math.min(1.0, 0.22 + ((this.wordsDone + frac) / this.totalWords) * 0.78);
+      this.targetRunnerPos = Math.min(1.0, 0.04 + ((this.wordsDone + frac) / this.totalWords) * 0.96);
     }
 
     onWordCompleted(doneCount) {
       if (!this.running) return;
       this.wordsDone = Math.max(0, doneCount);
       this.idleTime = 0;
-      this.targetRunnerPos = Math.min(1.0, 0.22 + (this.wordsDone / this.totalWords) * 0.78);
+      this.targetRunnerPos = Math.min(1.0, 0.04 + (this.wordsDone / this.totalWords) * 0.96);
       this.emitHud();
     }
 
